@@ -97,8 +97,9 @@ const styles = StyleSheet.create({
   },
   image: {
     position: 'absolute',
-    width: 76,
-    height: 71,
+    width: 96,
+    height: 96,
+    objectFit: 'contain',
   },
   background: {
     width: 128,
