@@ -56,6 +56,7 @@ export default function HomeScreen() {
     setActivePickup,
     depositCollectedOil,
     fetchTanks,
+    user,
   } = useApp();
 
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
@@ -171,6 +172,14 @@ export default function HomeScreen() {
   };
 
   const handleStartShift = async () => {
+    if (!user?.vehicle_number) {
+      Alert.alert(
+        'No Vehicle Assigned',
+        'No vehicle registered. Please request a vehicle assignment from your zone manager before starting your shift.'
+      );
+      return;
+    }
+
     if (
       !checklist.scaleCalibrated ||
       !checklist.containersLoaded ||
@@ -429,6 +438,13 @@ export default function HomeScreen() {
               <Text style={styles.checklistNotice}>
                 Please confirm all logistics parameters are met prior to toggling GPS location sharing.
               </Text>
+
+              <View style={styles.vehicleField}>
+                <Text style={styles.vehicleFieldLabel}>Vehicle Assignment</Text>
+                <Text style={styles.vehicleFieldValue}>
+                  {user?.vehicle_number ? `Assigned Vehicle: ${user.vehicle_number}` : 'No vehicle registered'}
+                </Text>
+              </View>
 
               {[
                 { key: 'scaleCalibrated', label: 'Portable weight scale calibrated' },
@@ -1039,5 +1055,25 @@ const styles = StyleSheet.create({
     color: '#94a3b8',
     fontSize: 11,
     marginTop: 4,
+  },
+  vehicleField: {
+    backgroundColor: '#1e293b',
+    padding: 12,
+    borderRadius: 8,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  vehicleFieldLabel: {
+    color: '#94a3b8',
+    fontSize: 10,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    marginBottom: 4,
+  },
+  vehicleFieldValue: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
 });

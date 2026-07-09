@@ -468,6 +468,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setFlowStep('dashboard');
       }
     } else if (checklistData) {
+      if (user) {
+        const now = new Date();
+        if (user.license_expiry) {
+          const licenseExpiry = new Date(user.license_expiry);
+          if (licenseExpiry < now) {
+            throw new Error("Cannot go online. Your Driving License or Insurance has expired. Please update your documents in the web portal.");
+          }
+        }
+        if (user.insurance_expiry) {
+          const insuranceExpiry = new Date(user.insurance_expiry);
+          if (insuranceExpiry < now) {
+            throw new Error("Cannot go online. Your Driving License or Insurance has expired. Please update your documents in the web portal.");
+          }
+        }
+      }
+
       // Start shift E2E
       try {
         const res = await fetch(`${API_BASE_URL}/collector/shift`, {
